@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>СтокПульс — все экраны (1920 px, ПК + телефон)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2A47;--teal:#14B8A6;--amber:#F59E0B;--cloud:#F4F7FA;--ink:#1F2937;--bd:#E2E8F0;--mut:#6B7280;--ok:#16A34A;--bad:#DC2626;--warn:#CA8A04;--bg:#E9EEF4;--txt:#0F2A47;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1424;--txt:#E5EDF6}}
+:root[data-theme="dark"]{--bg:#0A1424;--txt:#E5EDF6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 Inter,system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.poster{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:28px;padding:20px 0 28px 24px;align-items:start}
+.hd{padding:18px 24px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hd b{font-size:20px}.hd span{color:var(--mut)}
+.lbl{font-size:12px;color:var(--mut);margin:0 0 8px 4px;text-transform:uppercase;letter-spacing:.06em}
+.win{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 10px 40px #0f2a4730;overflow:hidden;border:1px solid var(--bd)}
+.bar{background:#dde5ee;padding:8px 12px;display:flex;gap:6px;align-items:center}.bar i{width:10px;height:10px;border-radius:50%;background:#b6c2d0}
+.bar u{flex:1;text-decoration:none;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:var(--mut);margin-left:10px}
+.phone{width:372px;background:#0b1220;border-radius:42px 0 0 42px;padding:12px 0 12px 12px;box-shadow:0 10px 40px #0f2a4750}
+.phone .scr{background:var(--cloud);color:var(--ink);border-radius:32px 0 0 32px;min-height:760px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.app{display:flex;min-height:720px;background:var(--cloud);color:var(--ink)}
+.side{width:210px;background:var(--navy);color:#cfe0f1;padding:16px 10px;display:flex;flex-direction:column;gap:2px;flex:none}
+.side .lg{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:17px;padding:0 8px 14px}.side .lg em{font-style:normal;color:var(--teal)}
+.nv{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.nv:hover{background:#ffffff14}.nv.on{background:var(--teal);color:#06302b;font-weight:600}
+.mainc{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:56px;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:0 18px;flex:none}
+.top h1{font-size:18px;margin:0;color:var(--navy);flex:1}
+.pg{padding:16px 18px;overflow:visible;flex:1}.m .pg{padding:12px}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:5px 9px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m .g4,.m .gc{grid-template-columns:1fr 1fr;gap:8px}.m .g2,.m .g3{grid-template-columns:1fr}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px}.kpi small{color:var(--mut);display:block}.kpi b{font-size:22px;color:var(--navy)}.kpi.w{border-color:var(--amber)}
+.btn{background:var(--teal);color:#05302b;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}.btn.s{background:#fff;border:1px solid var(--bd);color:var(--navy)}.btn.n{background:var(--navy);color:#fff}
+input,select{font:inherit;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--mut);text-align:left;font-weight:600}th,td{padding:8px 6px;border-bottom:1px solid var(--bd)}tr.cl{cursor:pointer}tr.cl:hover{background:var(--cloud)}
+.m table{font-size:12px}.m th,.m td{padding:6px 3px}.tw{overflow-x:auto}
+.st{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:0;font-family:inherit}
+.ok{background:#DCFCE7;color:#166534}.bad{background:#FEE2E2;color:#991B1B}.warn{background:#FEF9C3;color:#854D0E}.gr{background:#E2E8F0;color:#334155}.bl{background:#CCFBF1;color:#115E59}
+.alert{background:#FFFBEB;border:1px solid var(--amber);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}.mut{color:var(--mut)}.tg{width:38px;height:22px;border-radius:99px;background:#cbd5e1;position:relative;cursor:pointer;border:0;flex:none}.tg:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.tg.on{background:var(--teal)}.tg.on:after{left:19px}
+.bn{display:flex;background:#fff;border-top:1px solid var(--bd);padding:6px 4px 10px;flex:none}.bn button{flex:1;border:0;background:none;font:inherit;font-size:10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}.bn button span{font-size:18px}.bn .on{color:var(--teal);font-weight:700}
+.sheet{position:absolute;left:0;right:0;bottom:62px;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0003;padding:10px;z-index:5}
+.login{display:grid;grid-template-columns:1fr 1fr;height:100%;min-height:720px}.m .login{grid-template-columns:1fr}.login .l{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:#fff}.login .r{background:var(--navy);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:12px}.m .login .r{display:none}.m .login .l{padding:24px}
+.r h2{font-size:24px;margin:0}svg text{font-family:Inter,Arial,sans-serif}
+.bar2{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--teal)}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;color:var(--mut)}
+.hd2{padding:26px 24px 0;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.hd2 b{font-size:22px}.hd2 span{color:var(--mut)}.sec .poster{padding-top:10px}
+
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#EEF3F9;--txt:#0F2A47;--cloud:#F4F7FA;--ink:#1F2937;--bd:#DCE5EF;--mut:#64748B;--navy:#0F2A47}
+body{background:radial-gradient(900px 500px at 85% -5%,#14B8A624,transparent),radial-gradient(700px 500px at 0% 40%,#3B82F61c,transparent),linear-gradient(#0f2a470a 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#0f2a470a 1px,transparent 1px) 0 0/48px 48px,#EEF3F9}
+#wrap{overflow:hidden}#stage{width:1920px;transform-origin:0 0}
+.poster{grid-template-columns:minmax(0,1fr) 392px!important}
+.hd b,.hd2 b,h2,h3,.kpi b,.top h1,.big{font-family:'Space Grotesk',Inter,sans-serif}
+.lbl,th,.kpi small,.tag,.hd span,.hd2 span{font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.tag{color:#fff;background:#0F2A47;border-radius:6px;padding:2px 8px;font-size:12px;font-style:normal;box-shadow:0 0 14px #14B8A666}
+.hd2 b{font-size:28px}
+.win{border:1px solid #CFE0EE;box-shadow:0 24px 60px #0f2a4724,0 0 40px #14B8A61f}
+.phone{background:#0F2A47;box-shadow:0 24px 60px #0f2a4740,0 0 40px #14B8A633}
+.bar{background:#E6EDF5}.bar u{color:#0F766E;font-family:'JetBrains Mono',monospace}
+.side{background:linear-gradient(#0F2A47,#0B2038)}
+.side{background:#fff!important;color:#334155;border-right:1px solid var(--bd)}.side .lg{color:#0F2A47}.nv{color:#334155}.nv:hover{background:#F1F5F9}.nv.on{background:#E6FAF7;color:#0F766E;font-weight:600;box-shadow:inset 3px 0 #14B8A6}.phone{background:transparent!important;padding:0!important;border:1px solid #000;border-right:0;border-radius:36px 0 0 36px;box-shadow:none!important}.phone .scr{border-radius:35px 0 0 35px}
+.card,.kpi{background:linear-gradient(160deg,#fff,#F6FAFD);border:1px solid var(--bd);box-shadow:0 1px 2px #0f2a470d,0 8px 24px #0f2a470a}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#14B8A6,#22D3EE,transparent)}
+.kpi.w{border-color:#F59E0B}.kpi.w:before{background:linear-gradient(90deg,#F59E0B,transparent)}
+.btn{background:linear-gradient(90deg,#14B8A6,#22D3EE);box-shadow:0 6px 18px #14B8A644}.btn.s{box-shadow:none}
+.login .r{background:radial-gradient(500px 300px at 70% 20%,#14B8A666,transparent),linear-gradient(160deg,#12365C,#0F2A47)}
+svg polyline{filter:drop-shadow(0 0 3px #14B8A688)}
+.yw{background:#FEF9C3!important;border-color:#F59E0B!important;color:#713F12}.m .btn{padding:12px 16px;font-size:15px}.m input{font-size:15px}
+.paper{background:repeating-linear-gradient(#fff 0 22px,#E8EEF5 22px 23px);border:1px solid var(--bd);border-radius:8px;padding:14px;min-height:240px;position:relative;box-shadow:0 8px 24px #0f2a4722;transform:rotate(-1.2deg)}
+.paper:before,.paper:after{content:"";position:absolute;width:22px;height:22px;border:3px solid #14B8A6}.paper:before{left:-6px;top:-6px;border-right:0;border-bottom:0}.paper:after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.cam{width:58px!important;height:58px;flex:none!important;border-radius:50%!important;margin-top:-26px;background:linear-gradient(135deg,#14B8A6,#22D3EE)!important;color:#03201d!important;box-shadow:0 6px 20px #14B8A688;justify-content:center}
+.fl{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;background:#fff}.fl small{color:var(--mut)}
+.q{font-size:12px;font-family:'JetBrains Mono',monospace;color:#0F766E;margin:0 0 2px}
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--txt:#EAF2FF}
+html,body{background:#050A14}
+body{background:radial-gradient(1100px 600px at 8% -8%,#14B8A655,transparent 60%),radial-gradient(900px 600px at 95% 5%,#3B82F655,transparent 60%),radial-gradient(900px 700px at 50% 105%,#7C3AED44,transparent 60%),radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/28px 28px,#050A14;color:#EAF2FF}
+.sec,.poster,#wrap,#stage{background:transparent}
+.hd{padding-top:28px}.hd b{font-size:26px;color:#fff}.hd span,.hd2 span,.lbl{color:#8FA8CC}.lbl{font-size:11px;letter-spacing:.14em}
+.hd2{padding-top:44px}.hd2 b{color:#fff;font-size:32px;letter-spacing:-.01em;text-shadow:none}
+.tag{background:linear-gradient(135deg,#2DD4BF,#22D3EE);color:#04201c;box-shadow:0 0 24px #2DD4BF88;font-weight:600}
+.win{border:1px solid #ffffff26;border-radius:18px;box-shadow:0 50px 120px #000a,0 0 0 1px #2DD4BF33,0 0 90px #14B8A62e}
+.bar{background:linear-gradient(#16243B,#101C30);border-bottom:1px solid #ffffff14;padding:10px 14px}
+.bar i{width:11px;height:11px}.bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar u{background:#0A1424;color:#7FE9DA;border:1px solid #ffffff14;border-radius:8px;text-align:center}
+.phone{box-shadow:0 0 80px #14B8A633!important}
+.app{background:linear-gradient(180deg,#F6F9FD,#EBF1F8)}
+.side{box-shadow:6px 0 30px #0f2a470d;padding:18px 12px}.side .lg{font-size:19px;padding:0 8px 8px}
+.gl{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#94A3B8;text-transform:uppercase;padding:14px 10px 4px}
+.nv{padding:6px 8px;border-radius:12px;transition:.15s}
+.nv span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#F1F5F9;font-size:15px;transition:.15s;flex:none}
+.nv:hover span{background:#E2E8F0}
+.nv.on{background:linear-gradient(90deg,#CCFBF1,#F0FDFA);box-shadow:inset 3px 0 #14B8A6;color:#0F766E}
+.nv.on span{background:linear-gradient(135deg,#14B8A6,#22D3EE);box-shadow:0 4px 12px #14B8A66a}
+.top{height:64px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px)}.top h1{font-size:22px;letter-spacing:-.01em}
+.m .top{height:50px}.m .top h1{font-size:16px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0F2A47,#14B8A6);color:#fff;display:grid;place-items:center;font:600 12px Inter,sans-serif;font-style:normal;flex:none}
+.chip{border-radius:99px;padding:6px 12px}.pg{padding:20px 22px}.m .pg{padding:12px}
+.card{border-radius:20px;padding:18px;box-shadow:0 1px 2px #0f2a470d,0 12px 32px #0f2a4710}
+.card h3{font-size:16px;display:flex;align-items:center;gap:8px}.card h3:before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(#14B8A6,#22D3EE);flex:none}
+.kpi{border-radius:20px;padding:16px;box-shadow:0 1px 2px #0f2a470d,0 12px 32px #0f2a4710}.kpi b{font-size:26px}
+.kpi .ic{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#E6FAF7;font-style:normal;font-size:17px}
+.btn{border-radius:12px;padding:10px 16px;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px #14B8A666}
+.st:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+input,select{border-radius:12px}input:focus,select:focus{outline:0;border-color:#14B8A6;box-shadow:0 0 0 3px #14B8A633}
+.alert{border-left:4px solid #F59E0B;border-radius:14px}
+tr:hover td{background:#F8FBFD}th{text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 26px;margin-bottom:14px;color:#fff;background:radial-gradient(400px 200px at 90% 0%,#22D3EE88,transparent),linear-gradient(120deg,#0F2A47,#0E4A63 60%,#14B8A6);display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px #0f2a4733}
+.hero small{opacity:.8;font-family:'JetBrains Mono',monospace}.hero h2{margin:4px 0;font-size:28px;color:#fff}.hero p{margin:0;opacity:.92}
+.orb{width:84px;height:84px;border-radius:50%;background:#ffffff1f;border:2px solid #ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:0 0 30px #22D3EE66}.orb b{font-size:30px;line-height:1;color:#fff;font-family:'Space Grotesk',sans-serif}.orb small{opacity:.85}
+.m .hero{padding:16px}.m .hero h2{font-size:20px}.m .orb{width:60px;height:60px}.m .orb b{font-size:22px}
+.sbar{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:12px;background:#fff;color:#0F2A47;flex:none}
+.bn{box-shadow:0 -8px 24px #0f2a4710}.bn .on{color:#0F766E}.cam{box-shadow:0 0 0 6px #fff,0 8px 22px #14B8A688!important}
+</style></head><body>
+<div id="wrap"><div id="stage"><div class="hd"><svg width="36" height="36" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0F2A47"/><rect x="105" y="290" width="80" height="110" rx="14" fill="#fff" opacity=".47"/><rect x="205" y="230" width="80" height="170" rx="14" fill="#fff" opacity=".78"/><rect x="305" y="150" width="80" height="250" rx="14" fill="#14B8A6"/><path d="M110 270L215 215L300 150L380 98" stroke="#F59E0B" stroke-width="12" stroke-linecap="round" stroke-dasharray="12 10" fill="none"/><path d="M360 70L420 70L420 130Z" fill="#F59E0B"/></svg><b>Сток<span style="color:var(--teal)">Пульс</span></b><span>Прогноз спроса и закупок для кафе · интерактивный макет: все вкладки подряд, слева компьютер, справа телефон — просто листайте вниз</span></div>
+<div id="gal"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const m=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' BYN';
+const STL={bad:'Срочно',warn:'Скоро',ok:'Всё в порядке'};
+const sb=k=>`<span class="st ${k}">${STL[k]}</span>`;
+const isM=f=>f[0]=='m';
+const NAV=[['dash','▦','Главная'],['scan','📷','Накладные'],['stock','▤','Склад'],['pay','💳','Оплаты'],['sup','⚖','Поставщики'],['price','🏷','Цены и меню'],['docs','📋','Документы'],['rep','📊','Отчёты'],['roles','👥','Роли'],['set','⚙','Настройки'],['more','⋯','Ещё']];
+const TT={start:'Первый запуск',dash:'Главная',scan:'Накладные',stock:'Склад',pay:'Оплаты',sup:'Сравнение поставщиков',price:'Цены и меню',docs:'Документы и журналы',rep:'Отчёты',roles:'Роли',set:'Настройки',more:'Ещё'};
+const CAP={start:'Название, роль, учётная система или таблица, первая накладная',dash:'«Что сделать сегодня», три цифры: долг, товары на исходе, списания',scan:'Камера, распознавание накладной, жёлтые поля, «Принять», дубликаты, офлайн',stock:'Поиск, сроки годности, цветные статусы, инвентаризация',pay:'Календарь и список: просроченные, на неделе, позже, напоминания',sup:'Карточки поставщиков, лучший вариант, «Составить заявку»',price:'Сигнал о подорожании, новая цена, принять, изменить, отложить',docs:'Сроки документов и ежедневные журналы',rep:'Что произошло, почему, что сделать, сколько это даст',roles:'Директор, бухгалтер, сотрудник смены',set:'Заведение, напоминания об оплате, учётная система, офлайн, порог подорожания',more:'Поставщики, цены, документы, отчёты, роли и настройки'};
+const GOODS=[['Молоко 3,2%',6,'л','до 02.12','bad'],['Круассаны',12,'шт','до 30.11','warn'],['Кофе арабика',9,'кг','до 28.02','ok'],['Сливки 10%',4,'л','до 05.12','warn'],['Мука в/с',25,'кг','до 15.01','ok'],['Сироп ваниль',14,'шт','до 01.06','ok']];
+const P0=[['Хлебный двор','№ХД-2790',680.4,'просрочено на 3 дня','bad',0],['Молочный дом','№МД-1544',412,'до 01.12','warn',1],['Кофейная лавка','№КЛ-0912',530,'до 03.12','warn',2],['Овощная база','№ОБ-118',205.6,'до 12.12','ok',3]];
+const SP=[['А','Молочный дом',2.45,0,100,7,'25.11'],['В','Агро-Молоко',2.27,18,150,14,'28.11'],['С','Ферма Заря',2.36,12,50,0,'20.11']];
+const PR=[['Капучино',1.8,2.07,6],['Латте',2.1,2.42,7],['Какао',1.6,1.84,5.5]];
+const S={tab:{},step:1,role:'Директор',name:'Кофейня «Зерно»',src:'',done:{},paid:{},acc:0,q:'',inv:0,fact:[6,11,9,4,24,14],vol:300,req:0,pv:[6.35,7.4,5.8],pr:[0,0,0],dt:'Сроки',chk:{},jr:'',rep:0,tg:{3:1,1:1,erp:0,off:1},thr:15};
+const FR=[];
+const pays=()=>S.acc?P0.concat([['Молочный дом','№МД-1573',223.6,'до 06.12','warn',4]]):P0;
+const debt=()=>pays().filter(p=>!S.paid[p[5]]).reduce((a,p)=>a+p[2],0);
+const fl=(a,b,c)=>`<div class="fl ${c||''}"><small>${a}</small><b>${b}</b></div>`;
+function pay(i){S.paid[i]=1;draw()}
+const V={
+start(f){const n=S.step,st=['Заведение и роль','Учётная система','Первая накладная','Готово'];
+const body=[`<h3>Как называется заведение?</h3><input value="${S.name}" oninput="S.name=this.value" style="width:100%;margin-bottom:12px"><h3>Ваша роль</h3><div class="row">${['Директор','Бухгалтер','Сотрудник смены'].map(r=>`<button class="chip ${S.role==r?'on':''}" onclick="S.role='${r}';draw()">${r}</button>`).join('')}</div>`,
+`<h3>Откуда взять товары?</h3><div class="gc"><div class="card"><b>Подключить учётную систему</b><p class="mut">Остатки и товары подтянутся сами.</p><button class="btn" onclick="S.src='Учётная система подключена ✓';draw()">Подключить</button></div><div class="card"><b>Загрузить таблицу</b><p class="mut">Файл .xlsx или .csv с товарами.</p><button class="btn s" onclick="S.src='Таблица загружена: 214 товаров ✓';draw()">Выбрать файл</button></div></div><p><b>${S.src}</b></p>`,
+`<h3>Сфотографируйте первую накладную</h3><div class="paper" style="min-height:120px"></div><p class="mut">Приложение само найдёт края листа и заполнит поля.</p><button class="btn" onclick="go('${f}','scan')">📷 Открыть камеру</button>`,
+`<h3>Всё готово, ${S.name}</h3>${['Товары загружены на склад','Долг по накладной записан в календарь оплат','На «Главной» уже есть первые подсказки'].map(x=>`<div class="fl ok"><b>✓ ${x}</b></div>`).join('')}<br><button class="btn" onclick="go('${f}','dash')">Открыть «Главную»</button>`][n-1];
+return `<div class="card"><div class="row" style="margin-bottom:10px">${st.map((x,i)=>`<span class="st ${i+1==n?'bl':i+1<n?'ok':'gr'}">${i+1}. ${x}</span>`).join('')}</div><div class="bar2" style="margin-bottom:14px"><i style="width:${n*25}%"></i></div>${body}<div class="row" style="margin-top:14px"><button class="btn s" onclick="S.step=Math.max(1,S.step-1);draw()">Назад</button><button class="btn" onclick="S.step=Math.min(4,S.step+1);draw()">Далее</button></div></div>`},
+dash(f){const C=[['bad','Просрочена оплата пекарне, 680,40 BYN','Оплачено',"pay(0)"],['warn','Молоко выгоднее у поставщика В, экономия около 36 BYN в месяц','Сравнить',`go('${f}','sup')`],['warn','Подходит срок документа: санитарная книжка','Открыть',`go('${f}','docs')`]];
+const vis=C.filter((c,i)=>!(i==0&&S.paid[0]));
+return `<div class="hero"><div><small>воскресенье, 29 ноября 2026</small><h2>${S.name}</h2><p>Срочных дел: ${vis.length} · долг поставщикам ${m(debt())}</p></div><div class="orb"><b>${vis.length}</b><small>дел</small></div></div><div class="card"><h3>Что сделать сегодня</h3>${vis.map(c=>`<div class="alert" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:150px">${sb(c[0])}<br><b>${c[1]}</b></div><button class="btn" onclick="${c[3]}">${c[2]}</button></div>`).join('')||'<b style="color:#166534">Срочных дел нет ✓</b>'}</div><div class="g3"><div class="kpi"><i class="ic">💳</i><small>Долг поставщикам</small><b>${m(debt())}</b></div><div class="kpi w"><i class="ic" style="background:#FEF3C7">📦</i><small>Товары на исходе</small><b>3</b></div><div class="kpi"><i class="ic" style="background:#FEE2E2">🗑</i><small>Списания за неделю</small><b>${m(41.2)}</b></div></div>`},
+scan(f){const y=S.acc;return `<div class="g2"><div class="card"><h3>Фото накладной</h3><div class="paper"><b>Молочный дом</b> · Накладная №МД-1573<br>от 29.11.2026<br><br>Молоко 3,2% — 40 л — 2,40<br>Сливки 10% — 12 л — 6,80<br>Творог 5% — 5 кг — 9,20<br><br>Итого: 223,60</div><p class="mut">✓ Края листа найдены · снимок сделан</p><div class="row"><button class="btn s">Переснять</button><span class="st gr">Нет интернета? Фото сохранится и распознается позже</span></div></div><div class="card"><h3>Распознанные поля</h3>${fl('Поставщик','Молочный дом')}${fl('Номер','МД-1573')}${fl('Дата','29.11.2026')}${fl('Молоко 3,2%','40 л × 2,40 = 96,00')}${fl('Сливки 10% · проверьте цену','12 л × 6,80 = 81,60','yw')}${fl('Творог 5%','5 кг × 9,20 = 46,00')}${fl('Срок оплаты · проверьте','06.12.2026','yw')}<p class="mut" style="margin:6px 0">✓ Такой накладной ещё не загружали (проверка дубликатов)</p>${y?`<div class="fl ok"><b>✓ Товар на складе, долг ${m(223.6)} в календаре оплат</b></div>`:'<button class="btn" style="width:100%" onclick="S.acc=1;draw()">Принять</button>'}</div></div>`},
+stock(f){const q=S.q.toLowerCase(),L=GOODS.map((g,i)=>[g,i]).filter(([g])=>g[0].toLowerCase().includes(q));
+return `<div class="row" style="margin-bottom:10px"><input id="q${f}" placeholder="Поиск товара…" value="${S.q}" oninput="S.q=this.value;draw('${f}',1)" style="flex:1;min-width:120px"><button class="btn ${S.inv?'n':''}" onclick="S.inv=!S.inv;draw()">${S.inv?'Закрыть инвентаризацию':'Инвентаризация'}</button></div><div class="card tw"><table><tr><th>Товар</th><th>${S.inv?'Учёт · факт':'Остаток'}</th><th>${S.inv?'Расхождение':'Срок'}</th>${S.inv?'':'<th>Статус</th>'}</tr>${L.map(([g,i])=>{const d=S.fact[i]-g[1];return S.inv?`<tr><td>${g[0]}</td><td>${g[1]} → <button class="chip" onclick="S.fact[${i}]=Math.max(0,S.fact[${i}]-1);draw()">−</button> <b>${S.fact[i]}</b> <button class="chip" onclick="S.fact[${i}]++;draw()">+</button> ${g[2]}</td><td><span class="st ${d?'bad':'ok'}">${d?(d>0?'+':'')+d+' '+g[2]:'Совпало'}</span></td></tr>`:`<tr><td>${g[0]}</td><td>${g[1]} ${g[2]}</td><td>${g[3]}</td><td>${sb(g[4])}</td></tr>`}).join('')}</table></div>${S.inv?'<button class="btn" onclick="this.textContent=\'Передано в учётную систему ✓\'">Передать в учётную систему</button>':''}`},
+pay(f){const L=pays(),W=[0,1,0,1,0,0,S.acc?1:0];return `<div class="card"><h3>Неделя 30.11 – 06.12</h3><div class="row" style="flex-wrap:nowrap">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>`<div class="kpi" style="flex:1;padding:6px;text-align:center"><small>${d}</small><b style="font-size:18px">${W[i]}</b></div>`).join('')}</div><p class="mut" style="margin:8px 0 0">Напоминания приходят за 3 дня и за 1 день до срока. После «Оплачено» они прекращаются.</p></div>`+[['Просроченные','bad'],['На этой неделе','warn'],['Позже','ok']].map(([t,k])=>`<div class="card"><h3>${t} ${sb(k)}</h3>${L.filter(p=>p[4]==k).map(p=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--bd)"><span style="font-size:22px">🧾</span><div class="sp"><b>${p[0]}</b> <span class="mut">${p[1]}</span><br><span class="mut">${p[3]}</span></div><b>${m(p[2])}</b>${S.paid[p[5]]?'<span class="st ok">Оплачено</span>':`<button class="btn" onclick="pay(${p[5]})">Оплачено</button>`}</div>`).join('')||'<span class="mut">Нет оплат</span>'}</div>`).join('')},
+sup(f){const v=S.vol,T=SP.map(s=>s[2]*v+s[3]),ok=SP.map(s=>v>=s[4]);let b=-1;T.forEach((t,i)=>{if(ok[i]&&(b<0||t<T[b]))b=i});const d=b>0?T[0]-T[b]:0;
+return `<div class="row" style="margin-bottom:10px"><select><option>Молоко 3,2%</option></select><input type="number" value="${v}" style="width:90px" onchange="S.vol=+this.value||1;S.req=0;draw()"> л в месяц</div><div class="g3">${SP.map((s,i)=>`<div class="card" style="${i==b?'border:2px solid #14B8A6':''}"><h3>Поставщик ${s[0]} · ${s[1]}</h3>${i==b?'<span class="st bl">★ Лучший вариант</span>':''}<p style="margin:8px 0"><span class="mut">Итоговая цена</span><br><b style="font-size:22px">${m(T[i])}</b></p><span class="mut">Цена ${m(s[2])}/л · доставка ${m(s[3])}<br>Мин. заказ ${s[4]} л · отсрочка ${s[5]} дн.<br>Прайс от ${s[6]}</span>${ok[i]?'':'<div class="alert" style="margin-top:8px">Меньше минимального заказа</div>'}</div>`).join('')}</div><div class="card"><b>Почему ${b>=0?SP[b][1]:'—'}:</b> итоговая цена с доставкой ${d?`ниже, чем у текущего поставщика, на ${m(d)}`:'самая низкая из доступных'}${b>=0?`, отсрочка ${SP[b][5]} дн.`:''} Выбор остаётся за вами.<br><br><button class="btn" onclick="S.req=1;draw()">Составить заявку</button>${S.req&&b>=0?`<div class="fl" style="margin-top:10px;display:block"><small>Сообщение для мессенджера или почты</small><br>Здравствуйте! Просим выставить счёт: молоко 3,2% — ${v} л по ${m(SP[b][2])}/л, доставка ${m(SP[b][3])}, итого ${m(T[b])}. Отсрочка ${SP[b][5]} дн.</div>`:''}</div>`},
+price(f){return `<div class="alert"><b>Молоко подорожало на ${S.thr}%</b> · порог сигнала в настройках. Цена без вашего подтверждения не меняется.</div><div class="card tw"><h3>Затронутые позиции</h3><table><tr><th>Позиция</th><th>Себестоимость</th><th>Цена</th><th></th></tr>${PR.map((p,i)=>`<tr><td>${p[0]}</td><td>${m(p[1])} → <b>${m(p[2])}</b></td><td>${m(p[3])} → <input type="number" step="0.05" value="${S.pv[i]}" style="width:78px" onchange="S.pv[i]=+this.value"></td><td>${S.pr[i]==1?`<span class="st ok">Цена ${m(S.pv[i])}</span>`:S.pr[i]==2?'<span class="st warn">Отложено</span>':`<button class="btn" onclick="S.pr[${i}]=1;draw()">Принять</button> <button class="btn s" onclick="S.pr[${i}]=2;draw()">Отложить</button>`}</td></tr>`).join('')}</table></div><p class="mut">Подтверждает цены директор. Для капучино предложено 6,35 вместо 6,00 BYN; можно изменить значение и принять.</p>`},
+docs(f){const D=[['Санитарная книжка','Иванова А.','03.12.2026','warn','за 7 дней'],['Поверка весов','Петров И.','20.12.2026','ok','за 14 дней'],['Договор аренды','Директор','31.12.2026','ok','за 30 дней']],J=[['Здоровье сотрудников','Осмотр смены: допущены все 4'],['Температура холодильников','+4 °C · −18 °C'],['Бракераж','Проверка готовой продукции'],['Уборка','Чек-лист зала и кухни']];
+return `<div class="row" style="margin-bottom:10px">${['Сроки','Журналы'].map(t=>`<button class="chip ${S.dt==t?'on':''}" onclick="S.dt='${t}';draw()">${t}</button>`).join('')}</div>`+(S.dt=='Сроки'?`<div class="card">${D.map(d=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b>${d[0]}</b><br><span class="mut">${d[1]} · напоминание ${d[4]}</span></div><b>${d[2]}</b>${sb(d[3])}</div>`).join('')}</div>`:`<div class="card"><h3>Задачи на сегодня</h3>${J.map((j,i)=>`<label class="fl" style="cursor:pointer"><span><input type="checkbox" ${S.chk[i]?'checked':''} onchange="S.chk[${i}]=this.checked"> <b>${j[0]}</b><br><small>${j[1]}</small></span></label>`).join('')}<button class="btn" onclick="S.jr='Запись подтверждена 29.11.2026, история изменений сохранена ✓';draw()">Подтвердить запись</button><p><b>${S.jr}</b></p></div>`)},
+rep(f){const R=[['Списания за неделю','41,20 BYN списаний, 70% — круассаны.','Закупка выпечки в будни выше продаж.','Сократить заказ круассанов на 20% с понедельника по среду.','около 28 BYN в месяц'],['Закупки и цены','Молоко подорожало на 15%, маржа капучино упала.','Закупка идёт у одного поставщика без сравнения.','Перейти на поставщика В и поднять цену капучино до 6,35.','около 36 BYN в месяц + защита маржи']],r=R[S.rep];
+return `<div class="row" style="margin-bottom:10px">${R.map((x,i)=>`<button class="chip ${S.rep==i?'on':''}" onclick="S.rep=${i};draw()">${x[0]}</button>`).join('')}</div><div class="gc">${['Что произошло','Почему','Что сделать','Сколько это даст'].map((q,i)=>`<div class="card" style="${i==3?'border-color:#14B8A6':''}"><p class="q">${i+1}. ${q}</p><b>${r[i+1]}</b></div>`).join('')}</div><p class="mut">Сейчас подсказки строятся по простым правилам. Позже добавятся ИИ-советник и прогноз спроса.</p>`},
+roles(f){const A=[['Главная и сводка','✓','✓','—'],['Фото накладных','✓','✓','✓'],['Проверка накладных','✓','✓','—'],['Склад и инвентаризация','✓','✓','✓'],['Оплаты и долги','✓','✓','—'],['Подтверждение цен','✓','—','—'],['Журналы','✓','—','✓'],['Отчёты и финансы','✓','✓','—']],R=['Директор','Бухгалтер','Сотрудник смены'];
+return `<div class="row" style="margin-bottom:10px">${R.map(r=>`<button class="chip ${S.role==r?'on':''}" onclick="S.role='${r}';draw()">${r}</button>`).join('')}</div><div class="card tw"><table><tr><th>Раздел</th>${R.map(r=>`<th style="${S.role==r?'color:#0F766E':''}">${r}</th>`).join('')}</tr>${A.map(a=>`<tr><td>${a[0]}</td>${[1,2,3].map((j,k)=>`<td style="${S.role==R[k]?'background:rgba(20,184,166,.12)':''}"><b style="color:${a[j]=='✓'?'#16A34A':'#94A3B8'}">${a[j]}</b></td>`).join('')}</tr>`).join('')}</table></div><p class="mut">Сотруднику смены финансы не показываются.</p>`},
+more(f){const T=S.tg;return `<div class="card">${NAV.slice(4,10).map(n=>`<button class="nv" style="width:100%;color:var(--ink);border-bottom:1px solid var(--bd);border-radius:0" onclick="go('${f}','${n[0]}')"><span>${n[1]}</span><b style="font-weight:600">${n[2]}</b></button>`).join('')}</div>`},set(f){const T=S.tg;return `<div class="card"><h3>Заведение</h3><div class="row"><input value="${S.name}" oninput="S.name=this.value" style="flex:1"><span class="st bl">${S.role}</span></div></div><div class="card"><h3>Настройки</h3>${[['3','Напоминание об оплате за 3 дня'],['1','Напоминание об оплате за 1 день'],['erp','Подключена учётная система'],['off','Офлайн: хранить фото без интернета']].map(x=>`<div class="row" style="padding:6px 0"><span class="sp">${x[1]}</span><button class="tg ${T[x[0]]?'on':''}" onclick="S.tg['${x[0]}']^=1;draw()"></button></div>`).join('')}<div class="row" style="padding:6px 0"><span class="sp">Порог подорожания, %</span><input type="number" value="${S.thr}" style="width:70px" onchange="S.thr=+this.value;draw()"></div></div>`}};
+function go(f,t){const e=$('sec-'+t);if(e)e.scrollIntoView({behavior:'smooth'})}
+function draw(f,keep){FR.forEach(x=>render(x,keep&&x==f))}
+const LOGO='<svg width="26" height="26" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#14B8A6"/><rect x="105" y="290" width="80" height="110" rx="14" fill="#0F2A47" opacity=".5"/><rect x="205" y="230" width="80" height="170" rx="14" fill="#0F2A47" opacity=".75"/><rect x="305" y="150" width="80" height="250" rx="14" fill="#0F2A47"/></svg>';
+function render(f,keep){const el=$('app-'+f),t=S.tab[f],body=V[t](f);
+if(!isM(f)){el.innerHTML=`<div class="app"><div class="side"><div class="lg">${LOGO}<span>Сток<em>Пульс</em></span></div>${NAV.map((n,i)=>(i==0?'<div class="gl">Работа</div>':i==4?'<div class="gl">Управление</div>':i==9?'<div class="gl">Система</div>':'')+`<button class="nv ${n[0]==t?'on':''}" onclick="go('${f}','${n[0]}')"><span>${n[1]}</span><b style="font-weight:inherit">${n[2]}</b></button>`).join('')}</div><div class="mainc"><div class="top"><h1>${TT[t]}</h1><span class="chip">🔔 3</span><span class="chip">${S.role}</span><span class="chip">${S.name}</span><i class="av">ЗК</i></div><div class="pg">${body}</div></div></div>`}
+else{const B=[['dash','▦','Главная'],['stock','▤','Склад'],['scan','📷',''],['pay','💳','Оплаты'],['more','⋯','Ещё']],G=['sup','price','docs','rep','roles','set','more'];
+el.innerHTML=`<div class="sbar"><b>9:41</b><span>▂▄▆ 5G ▭</span></div><div class="top" style="padding:0 12px">${LOGO}<h1 style="font-size:16px">${TT[t]}</h1><span class="chip">🔔 3</span></div><div class="pg">${body}</div><div class="bn">${B.map(n=>`<button class="${n[0]==t||(n[0]=='more'&&G.includes(t))?'on':''} ${n[0]=='scan'?'cam':''}" onclick="go('${f}','${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('')}</div>`}
+if(keep){const q=$('q'+f);if(q){q.focus();q.setSelectionRange(S.q.length,S.q.length)}}}
+const TABS=['start',...NAV.map(n=>n[0])];
+$('gal').innerHTML=TABS.map((t,i)=>{FR.push('d:'+t,'m:'+t);S.tab['d:'+t]=S.tab['m:'+t]=t;return `<section class="sec" id="sec-${t}"><div class="hd2"><em class="tag">${String(i+1).padStart(2,'0')} / ${TABS.length}</em><b>${TT[t]}</b><span>${CAP[t]}</span></div><div class="poster"><div><p class="lbl">Компьютер</p><div class="win"><div class="bar"><i></i><i></i><i></i><u>app.stockpulse.by/${t}</u></div><div id="app-d:${t}"></div></div></div><div><p class="lbl">Телефон</p><div class="phone"><div class="scr m" id="app-m:${t}"></div></div></div></div></section>`}).join('');
+const fit=()=>{const k=innerWidth/1920,st=$('stage');st.style.transform='scale('+k+')';$('wrap').style.height=st.offsetHeight*k+'px'};
+S.step=2;S.src='Таблица загружена: 214 товаров ✓';
+draw();fit();addEventListener('resize',fit);new ResizeObserver(fit).observe($('stage'));
+</script></body></html>
